@@ -1,0 +1,32 @@
+<div class="page-header">
+                        <h1>Master Gift</h1>
+                        <p>Promo lookup and barcode DB.</p>
+                    </div>
+                    <div style="display: flex; gap: 16px; margin-bottom: 32px; position: relative; max-width: 600px;">
+                        <div class="search-wrap glass-panel"
+                            style="flex: 1; width: auto; padding: 14px 20px; border: 1px solid var(--separator); background: var(--card-bg);">
+                            <svg viewBox="0 0 24 24" width="20" height="20" stroke="var(--text-muted)" stroke-width="2"
+                                fill="none">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <input type="text" id="giftSearchInput" style="font-size: 15px;"
+                                placeholder="Search PLU or Promo Code..." autocomplete="off"
+                                oninput="mgHandleSearchInput(this.value)"
+                                onkeydown="if(event.key==='Enter') { executeScan(); }">
+                        </div>
+                        <div id="mgDropdown" class="mg-dropdown" style="top: calc(100% + 8px); width: 100%;">
+                            <div id="mgDropList" style="max-height: 700px; overflow-y: auto;"></div>
+                            <div id="mgPagination"
+                                style="display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px dashed var(--separator); margin-top: 8px;">
+                                <button id="mgPrevBtn" class="btn btn-gray" style="padding: 6px 12px;"
+                                    onclick="mgChangePage(-1)">Prev</button>
+                                <span id="mgPageInfo"
+                                    style="font-size: 11px; font-weight: 600; color: var(--text-muted);">Page 1 of
+                                    1</span>
+                                <button id="mgNextBtn" class="btn btn-gray" style="padding: 6px 12px;"
+                                    onclick="mgChangePage(1)">Next</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="giftResultArea" style="display: none;"></div>

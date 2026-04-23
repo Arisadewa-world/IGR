@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MEMBER SERVICES ENTERPRISE</title>
+    <link rel="icon" type="image/jpeg" href="https://i.ibb.co.com/Gf1MCjMq/favicon.jpg">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://i.ibb.co.com/Gf1MCjMq/favicon.jpg">
+    <meta name="apple-mobile-web-app-title" content="MS Enterprise">
+    <meta name="application-name" content="MS Enterprise">
+    <meta name="theme-color" content="#0F1115">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="MEMBER SERVICES ENTERPRISE">
+    <meta property="og:description" content="Secured Enterprise System and Operational Telemetry.">
+    <meta property="og:image" content="https://i.ibb.co.com/GfRD4bx9/og-image.jpg">
+    <meta property="og:url" content="https://memberservicesigrbli.pages.dev/">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="MEMBER SERVICES ENTERPRISE">
+    <meta name="twitter:description" content="Secured Enterprise System and Operational Telemetry.">
+    <meta name="twitter:image" content="https://i.ibb.co.com/GfRD4bx9/og-image.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* =========================================
+       UPGRADED SETTINGS NAVIGATION UI 
+       (macOS / Windows 11 Hybrid)
+       ========================================= */
+        .settings-nav-btn {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            text-align: left;
+            width: 100%;
+            margin-bottom: 6px;
+        }
+
+        .settings-nav-btn:hover {
+            background: rgba(128, 128, 128, 0.1);
+            color: var(--text-main);
+        }
+
+        .settings-nav-btn.active {
+            background: var(--accent-blue);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+            font-weight: 700;
+            transform: scale(1.02);
+        }
+
+        .settings-nav-btn.active svg {
+            stroke: #fff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="loginView" class="view active"
+        style="align-items: center; justify-content: center; padding: 20px; transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55), opacity 0.8s; z-index: 10;">
+        <div style="width: 100%; max-width: 380px; text-align: center; margin: auto;">
+            <div
+                style="font-weight: 700; font-size: 28px; letter-spacing: -1px; margin-bottom: 30px; color: var(--text-main);">
+                MEMBER SERVICES</div>
+            <div class="glass-panel" style="padding: 10px 0; margin-bottom: 24px;">
+                <div class="input-row auth-input-wrap">
+                    <input type="text" id="username" placeholder="ID (Max 3 Letters)" maxlength="3" autocomplete="off"
+                        oninput="clearLoginError()"
+                        onkeydown="if(event.key==='Enter') document.getElementById('password').focus()">
+                </div>
+                <div class="input-row auth-input-wrap" style="border-bottom:none;">
+                    <input type="password" id="password" placeholder="Passcode" oninput="clearLoginError()"
+                        onkeydown="if(event.key==='Enter') executeCinematicLogin()">
+                </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <button class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 15px;"
+                    onclick="executeCinematicLogin()">Authorize Access</button>
+                <button class="btn btn-gray"
+                    style="width: 100%; padding: 12px; font-size: 13px; background: transparent; border: 1px dashed var(--separator);"
+                    onclick="openGalaxyRegistration()">+ Request New Access</button>
+            </div>
+            <p style="color: var(--text-muted); font-size: 13px; font-weight: 500; margin-top: 24px;">Secured Enterprise
+                System</p>
+        </div>
+    </div>
+
+    <div id="galaxyRegistrationView"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 5000; flex-direction: column; align-items: center; justify-content: center; opacity: 0; overflow: hidden; background: #020617;">
+        <div class="deep-space-bg">
+            <div class="space-stars"></div>
+            <div class="planet-horizon"></div>
+        </div>
+        <div id="regSuccessText"
+            style="display: none; position: absolute; z-index: 20; text-align: center; opacity: 0; transform: scale(0.9); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);">
+            <div style="font-size: 40px; font-weight: 800; color: #fff; letter-spacing: -1px;">Authorization Requested
+            </div>
+            <div
+                style="font-size: 13px; font-weight: 600; color: var(--text-muted); letter-spacing: 2px; text-transform: uppercase; margin-top: 12px;">
+                Awaiting Administrator Override</div>
+        </div>
+        <div id="regFormBox" class="enterprise-reg-box"
+            style="width: 100%; max-width: 420px; padding: 40px; z-index: 10;">
+            <div style="text-align: center; margin-bottom: 32px;">
+                <h2 style="margin: 0; font-size: 24px; font-weight: 700; color: #fff; letter-spacing: -0.5px;">System
+                    Registry</h2>
+                <p style="margin: 4px 0 0 0; font-size: 13px; font-weight: 500; color: var(--text-muted);">Request
+                    enterprise vault access</p>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+                <div><label class="flat-label">Full Name</label><input type="text" id="regFullName" class="flat-input"
+                        autocomplete="off"></div>
+                <div><label class="flat-label">NIK Karyawan</label><input type="number" id="regNik" class="flat-input"
+                        autocomplete="off"></div>
+                <div style="display: flex; gap: 16px;">
+                    <div style="flex: 1;"><label class="flat-label">ID (Max 3)</label><input type="text" id="regId"
+                            class="flat-input" maxlength="3" style="text-transform: uppercase;" autocomplete="off">
+                    </div>
+                    <div style="flex: 2;"><label class="flat-label">Passcode</label><input type="password" id="regPass"
+                            class="flat-input" maxlength="20"></div>
+                </div>
+            </div>
+            <button class="flat-btn-primary" onclick="submitGalaxyRegistration()">Transmit Request</button>
+            <button class="flat-btn-secondary" onclick="cancelGalaxyRegistration()">Abort</button>
+        </div>
+    </div>
+
+    <div id="welcomeOverlay"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: var(--bg-main); z-index: 9999; flex-direction: column; align-items: center; justify-content: center; opacity: 1; transition: opacity 0.8s ease-in-out;">
+        <div id="welcomeLoader" style="display: flex; flex-direction: column; align-items: center; gap: 24px;">
+            <div class="enterprise-spinner"></div>
+            <div
+                style="font-size: 12px; font-weight: 700; color: var(--text-muted); letter-spacing: 2px; text-transform: uppercase;">
+                Authenticating...</div>
+        </div>
+        <div id="welcomeTextWrap"
+            style="display: none; flex-direction: column; align-items: center; transform: translateY(20px); opacity: 0; transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);">
+            <div
+                style="font-size: 14px; font-weight: 700; color: var(--text-muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px;">
+                Access Granted</div>
+            <div
+                style="font-size: 48px; font-weight: 800; color: var(--text-main); letter-spacing: -2px; line-height: 1;">
+                Welcome, <span id="welcomeUserName" style="color: var(--accent-blue);">GOD</span></div>
+        </div>
+    </div>
+
+    <div id="desktopAppLayout">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-text">MEMBER<br><span style="color: var(--text-muted);">SERVICES</span></div>
+            </div>
+            <div class="nav-menu">
+                <div class="nav-label">Workspace</div>
+                <a class="nav-item active" id="nav-hubView" onclick="openApp('hubView')"><svg viewBox="0 0 24 24">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg> Dashboard</a>
+                <a class="nav-item" id="nav-trolleyView" onclick="openApp('trolleyView')"><svg viewBox="0 0 24 24">
+                        <path
+                            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z">
+                        </path>
+                    </svg> SO Trolley</a>
+                <a class="nav-item" id="nav-inventoryView" onclick="openApp('inventoryView')"><svg viewBox="0 0 24 24">
+                        <path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"></path>
+                    </svg> Inventory</a>
+                <a class="nav-item" id="nav-scheduleView" onclick="openApp('scheduleView')"><svg viewBox="0 0 24 24">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg> Schedule</a>
+                <a class="nav-item" id="nav-mastergiftView" onclick="openApp('mastergiftView')"><svg
+                        viewBox="0 0 24 24">
+                        <path d="M4 7V4h3M17 4h3v3M4 17v3h3M17 20h3v-3M8 8v8M12 8v8M16 8v8"></path>
+                    </svg> Master Gift</a>
+                <a class="nav-item" id="nav-checkerView" onclick="openApp('checkerView')"><svg viewBox="0 0 24 24"
+                        width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg> Checker Report</a>
+                <a class="nav-item" id="nav-memberRegView" onclick="openApp('memberRegView')"><svg viewBox="0 0 24 24"
+                        width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg> Member Reg</a>
+                <div class="nav-label" style="margin-top: 24px;">Administration</div>
+                <a class="nav-item" id="nav-configView"
+                    onclick="openModal('adminAuthModal'); targetAdminApp='configView';"><svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path
+                            d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z">
+                        </path>
+                    </svg> Settings</a>
+            </div>
+            <div class="sidebar-footer"><button class="btn-logout" onclick="logout()">Log Out</button></div>
+        </aside>
+
+        <main class="main-wrapper">
+            <header class="top-bar">
+                <div style="display: flex; flex-direction: column; justify-content: center;">
+                    <div id="topBarTitle"
+                        style="font-size: 20px; font-weight: 800; letter-spacing: -0.5px; color: var(--text-main); line-height: 1.2;">
+                        Command Center</div>
+                    <div id="topBarDesc" style="font-size: 12px; font-weight: 600; color: var(--text-muted);">Real-time
+                        enterprise telemetry and operational metrics.</div>
+                </div>
+
+                <div class="top-bar-right" style="display: flex; align-items: center; gap: 8px;">
+                    <div id="inlineProfileMenu" class="glass-panel"
+                        style="display: flex; align-items: center; gap: 16px; padding: 0; width: 0px; opacity: 0; overflow: hidden; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); white-space: nowrap; border: none; background: transparent; pointer-events: none;">
+                        <div style="display: flex; flex-direction: column; text-align: right; justify-content: center;">
+                            <span id="islandTime"
+                                style="font-weight: 800; font-size: 15px; color: var(--text-main); font-variant-numeric: tabular-nums; letter-spacing: -0.5px;">--:--</span>
+                            <span id="fullDate"
+                                style="font-size: 10px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">Loading...</span>
+                        </div>
+                        <div style="width: 1px; height: 24px; background: var(--separator);"></div>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <span
+                                style="font-size: 11px; font-weight: 800; color: var(--text-muted); letter-spacing: 1px;">DARK</span>
+                            <label class="theme-switch" style="margin: 0;">
+                                <input type="checkbox" class="globalDarkToggle" onchange="toggleDark(this)">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button id="mobileLogoutBtn" onclick="logout()"
+                        style="display: none; background: transparent; border: none; color: var(--accent-red); padding: 8px; cursor: pointer; align-items: center; justify-content: center;">
+                        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2"
+                            fill="none">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                    </button>
+
+                    <div class="user-profile-btn glass-panel" onclick="toggleInlineMenu()"
+                        style="cursor: pointer; padding: 6px 12px; display: flex; align-items: center; border-radius: 12px; border: 1px solid var(--separator); background: var(--card-bg); z-index: 10; margin-left: 4px;">
+                        <div style="text-align: right; margin-right: 10px;">
+                            <div style="font-size: 10px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;"
+                                id="greeting">Hello,</div>
+                            <div style="font-size: 14px; font-weight: 800; line-height: 1;" id="loggedUserDisplay">MS
+                            </div>
+                        </div>
+                        <div class="avatar" id="userAvatar">MS</div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="views-container">
+                <div id="hubView" class="view"></div>
+
+                <div id="trolleyView" class="view"></div>
+
+                <div id="inventoryView" class="view"></div>
+
+                <div id="scheduleView" class="view"></div>
+
+                <div id="mastergiftView" class="view"></div>
+
+                <div id="checkerView" class="view"></div>
+
+                <div id="memberRegView" class="view"></div>
+
+                <div id="mapView" class="view"></div>
+
+                <div id="configView" class="view"></div>
+
+            </div>
+        </main>
+    </div>
+
+    <div id="approveAccessModal" class="modal-overlay">
+        <div class="modal-box glass-panel" style="width: 380px;">
+            <button class="btn-close-modal" onclick="closeModal('approveAccessModal')"><svg viewBox="0 0 24 24"
+                    width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg></button>
+            <div style="padding: 32px 32px 16px 32px;">
+                <h3 style="margin-bottom: 8px; font-size: 20px; font-weight: 700;">Approve Access</h3>
+            </div>
+            <div style="padding: 0 32px 32px 32px; display: flex; flex-direction: column; gap: 16px;">
+                <input type="hidden" id="approveReqKey">
+                <input type="hidden" id="approveReqPass">
+                <input type="hidden" id="approveReqName">
+                <input type="hidden" id="approveReqNik">
+
+                <div>
+                    <label class="flat-label">Requested ID</label>
+                    <input type="text" id="approveReqId" class="flat-input" disabled
+                        style="font-family: monospace; font-weight: 800; background: rgba(0,0,0,0.2); color: var(--text-muted);">
+                </div>
+                <div>
+                    <label class="flat-label">Assign Clearance Role</label>
+                    <select id="approveReqRole" class="flat-input"
+                        style="appearance: auto; font-family: inherit; font-weight: 600;">
+                    </select>
+                </div>
+                <button class="btn btn-green" style="margin-top: 8px; padding: 12px;"
+                    onclick="confirmApproveAccess()">Grant Access</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="editUserModal" class="modal-overlay">
+        <div class="modal-box glass-panel" style="width: 380px;">
+            <button class="btn-close-modal" onclick="closeModal('editUserModal')"><svg viewBox="0 0 24 24" width="16"
+                    height="16" stroke="currentColor" stroke-width="2" fill="none">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg></button>
+            <div style="padding: 32px 32px 16px 32px;">
+                <h3 style="margin-bottom: 8px; font-size: 20px; font-weight: 700;">Edit Access Profile</h3>
+            </div>
+            <div
+                style="padding: 0 32px 32px 32px; display: flex; flex-direction: column; gap: 16px; max-height: 70vh; overflow-y: auto;">
+                <input type="hidden" id="editUserKey">
+                <div><label class="flat-label">System ID</label><input type="text" id="editUserId" class="flat-input"
+                        disabled
+                        style="font-family: monospace; font-weight: 800; background: rgba(0,0,0,0.2); color: var(--text-muted);">
+                </div>
+                <div><label class="flat-label">Full Name</label><input type="text" id="editUserName" class="flat-input"
+                        style="font-family: inherit; font-weight: 600;"></div>
+                <div><label class="flat-label">NIK</label><input type="number" id="editUserNik" class="flat-input"
+                        style="font-family: inherit; font-weight: 600;"></div>
+                <div><label class="flat-label">Passcode</label><input type="text" id="editUserPass" class="flat-input"
+                        style="font-family: inherit; font-weight: 600;"></div>
+                <div>
+                    <label class="flat-label">Clearance Role</label>
+                    <select id="editUserRole" class="flat-input"
+                        style="appearance: auto; font-family: inherit; font-weight: 600;">
+                    </select>
+                </div>
+                <div style="display: flex; gap: 12px; margin-top: 8px;">
+                    <button class="btn btn-primary" style="flex: 2; padding: 12px;" onclick="saveUserEdit()">Update
+                        Access</button>
+                    <button class="btn btn-red" style="flex: 1; padding: 12px;"
+                        onclick="deleteUserRecord()">Revoke</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="newUserModal" class="modal-overlay">
+        <div class="modal-box glass-panel" style="width: 380px;">
+            <button class="btn-close-modal" onclick="closeModal('newUserModal')"><svg viewBox="0 0 24 24" width="16"
+                    height="16" stroke="currentColor" stroke-width="2" fill="none">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg></button>
+            <div style="padding: 32px 32px 16px 32px;">
+                <h3 style="margin-bottom: 8px; font-size: 20px; font-weight: 700;">Add New User</h3>
+            </div>
+            <div
+                style="padding: 0 32px 32px 32px; display: flex; flex-direction: column; gap: 16px; max-height: 70vh; overflow-y: auto;">
+                <div><label class="flat-label">System ID (Max 3)</label><input type="text" id="newUserId"
+                        class="flat-input" maxlength="3"
+                        style="text-transform: uppercase; font-family: inherit; font-weight: 600;"
+                        placeholder="E.g. MS"></div>
+                <div><label class="flat-label">Full Name</label><input type="text" id="newUserName" class="flat-input"
+                        style="font-family: inherit; font-weight: 600;" placeholder="Full Name"></div>
+                <div><label class="flat-label">NIK</label><input type="number" id="newUserNik" class="flat-input"
+                        style="font-family: inherit; font-weight: 600;" placeholder="12345678"></div>
+                <div><label class="flat-label">Passcode</label><input type="password" id="newUserPass"
+                        class="flat-input" style="font-family: inherit; font-weight: 600;"
+                        placeholder="Secret Passcode"></div>
+                <div>
+                    <label class="flat-label">Clearance Role</label>
+                    <select id="newUserRole" class="flat-input"
+                        style="appearance: auto; font-family: inherit; font-weight: 600;">
+                    </select>
+                </div>
+                <button class="btn btn-primary" style="margin-top: 8px; padding: 12px;"
+                    onclick="addNewUserManual()">Create Profile</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="adminAuthModal" class="modal-overlay">
+        <div class="modal-box glass-panel" style="width: 360px;">
+            <button class="btn-close-modal" onclick="closeModal('adminAuthModal')"><svg viewBox="0 0 24 24" width="16"
+                    height="16" stroke="currentColor" stroke-width="2" fill="none">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg></button>
+            <div style="padding: 32px 32px 16px 32px;">
+                <h3 style="margin-bottom: 8px; font-size: 20px; font-weight: 700;">Restricted Access</h3>
+                <p style="color: var(--text-muted); font-size: 14px;">Requires administrator credentials.</p>
+            </div>
+            <div style="padding: 0 32px 32px 32px; display: flex; flex-direction: column; gap: 12px;">
+                <input type="text" id="adminUser"
+                    style="padding: 14px; border-radius: 10px; border: 1px solid var(--separator); background: var(--bg-main); font-family: inherit; font-size: 14px; outline: none; color: var(--text-main); text-transform: uppercase;"
+                    placeholder="Admin ID" autocomplete="off"
+                    onkeydown="if(event.key==='Enter') document.getElementById('adminPass').focus()">
+                <input type="password" id="adminPass"
+                    style="padding: 14px; border-radius: 10px; border: 1px solid var(--separator); background: var(--bg-main); font-family: inherit; font-size: 14px; outline: none; color: var(--text-main);"
+                    placeholder="Passcode" onkeydown="if(event.key==='Enter') verifyAdmin()">
+                <button class="btn btn-primary" style="margin-top: 8px;" onclick="verifyAdmin()">Unlock Control
+                    Panel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="recapVaultModal" class="modal-overlay">
+        <div class="modal-box large glass-panel" style="max-height: 85vh; display: flex; flex-direction: column;">
+            <button class="btn-close-modal" onclick="closeModal('recapVaultModal')"><svg viewBox="0 0 24 24" width="16"
+                    height="16" stroke="currentColor" stroke-width="2" fill="none">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg></button>
+            <div style="padding: 32px;">
+                <h3 style="font-size: 24px; font-weight: 700; color: var(--text-main);">Recap Vault</h3>
+                <p style="color: var(--text-muted); font-size: 14px;">Valid 400+ Trolley Reports</p>
+            </div>
+            <div style="overflow-y: auto; padding: 0 32px 32px 32px; display: flex; flex-direction: column; gap: 12px; text-align: left;"
+                id="recapListContainer"></div>
+        </div>
+    </div>
+
+    <div id="recapDetailModal" class="modal-overlay" style="z-index: 2050;">
+        <div class="modal-box large glass-panel"
+            style="width: 95vw; max-width: 1200px; height: 90vh; padding: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: 20px;">
+            <div
+                style="padding: 16px 24px; border-bottom: 1px solid var(--separator); display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; background: var(--card-bg);">
+                <div>
+                    <h3
+                        style="margin: 0; font-size: 18px; font-weight: 700; color: var(--text-main); text-align: left; letter-spacing: -0.2px;">
+                        Trolley Recap Analytics</h3>
+                    <p id="detOpName"
+                        style="margin: 2px 0 0 0; font-size: 12px; font-weight: 500; color: var(--text-muted); text-align: left;">
+                        Operator: ...</p>
+                </div>
+                <button class="btn-close-modal"
+                    style="position: static; background: var(--accent-green); color: white; width: 30px; height: 30px; font-size: 14px;"
+                    onclick="closeModal('recapDetailModal')"><svg viewBox="0 0 24 24" width="16" height="16"
+                        stroke="currentColor" stroke-width="2" fill="none">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg></button>
+            </div>
+            <div class="recap-dash-container">
+                <div class="recap-dash-left">
+                    <div class="ring-chart" style="margin-top: 10px;">
+                        <svg class="ring-svg" viewBox="0 0 36 36">
+                            <path class="ring-bg"
+                                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <path class="ring-fill" id="ringOverall" stroke-dasharray="0, 100"
+                                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        </svg>
+                        <div class="ring-text">
+                            <div class="ring-val" id="ringValText">0%</div>
+                            <div class="ring-lbl">COMPLETION</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 12px; width: 100%;">
+                        <div
+                            style="flex: 1; padding: 16px; border-radius: 12px; text-align: center; border: 1px solid rgba(16, 185, 129, 0.2); background: rgba(16, 185, 129, 0.05);">
+                            <div
+                                style="font-size: 10px; font-weight: 700; color: var(--text-muted); letter-spacing: 1px; margin-bottom: 4px;">
+                                CHECKED</div>
+                            <div id="txtTotCheck"
+                                style="font-size: 28px; font-weight: 700; color: var(--accent-green); line-height: 1;">0
+                            </div>
+                        </div>
+                        <div
+                            style="flex: 1; padding: 16px; border-radius: 12px; text-align: center; border: 1px solid rgba(239, 68, 68, 0.2); background: rgba(239, 68, 68, 0.05);">
+                            <div
+                                style="font-size: 10px; font-weight: 700; color: var(--text-muted); letter-spacing: 1px; margin-bottom: 4px;">
+                                MISSING</div>
+                            <div id="txtTotUncheck"
+                                style="font-size: 28px; font-weight: 700; color: var(--accent-red); line-height: 1;">0
+                            </div>
+                        </div>
+                    </div>
+                    <div style="width: 100%; display: flex; flex-direction: column; gap: 20px;">
+                        <div>
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 8px;">
+                                <span
+                                    style="font-size: 12px; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 6px;"><span
+                                        class="status-dot" style="background: var(--accent-red);"></span> RED
+                                    TROLLEY</span>
+                                <span id="lblRedPct"
+                                    style="font-size: 16px; font-weight: 700; color: var(--accent-red);">0%</span>
+                            </div>
+                            <div
+                                style="height: 8px; border-radius: 10px; background: var(--separator); overflow:hidden;">
+                                <div id="barRedFill"
+                                    style="background: var(--accent-red); width: 0%; height:100%; transition: 1s;">
+                                </div>
+                            </div>
+                            <div
+                                style="display: flex; justify-content: space-between; font-size: 11px; font-weight: 500; color: var(--text-muted); margin-top: 8px;">
+                                <span>Checked: <span id="lblRedChecked"
+                                        style="color: var(--text-main);">0</span></span><span>Missing: <span
+                                        id="lblRedMissing" style="color: var(--text-main);">0</span></span>
+                            </div>
+                        </div>
+                        <div>
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 8px;">
+                                <span
+                                    style="font-size: 12px; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 6px;"><span
+                                        class="status-dot" style="background: var(--accent-blue);"></span> BLUE
+                                    TROLLEY</span>
+                                <span id="lblBluePct"
+                                    style="font-size: 16px; font-weight: 700; color: var(--accent-blue);">0%</span>
+                            </div>
+                            <div
+                                style="height: 8px; border-radius: 10px; background: var(--separator); overflow:hidden;">
+                                <div id="barBlueFill"
+                                    style="background: var(--accent-blue); width: 0%; height:100%; transition: 1s;">
+                                </div>
+                            </div>
+                            <div
+                                style="display: flex; justify-content: space-between; font-size: 11px; font-weight: 500; color: var(--text-muted); margin-top: 8px;">
+                                <span>Checked: <span id="lblBlueChecked"
+                                        style="color: var(--text-main);">0</span></span><span>Missing: <span
+                                        id="lblBlueMissing" style="color: var(--text-main);">0</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="position: relative; width: 100%; margin-top: auto; padding-top: 20px;">
+                        <button id="btnExportMain" class="btn btn-primary" style="width: 100%; padding: 12px;"
+                            onclick="let m = document.getElementById('recapDownloadMenu'); m.style.display = m.style.display === 'flex' ? 'none' : 'flex';">Export
+                            Report ▾</button>
+                        <div id="recapDownloadMenu" class="mg-dropdown"
+                            style="top: auto; bottom: calc(100% + 8px); left: 0; width: 100%; padding: 6px; box-sizing: border-box; text-align: left; border: 1px solid var(--card-border); border-radius: 12px;">
+                            <div class="mg-drop-item" style="padding: 10px 14px;"
+                                onclick="let b=document.getElementById('btnExportMain'); let o=b.innerText; b.innerText='Generating Image...'; document.getElementById('btnDetDownloadImage').click(); setTimeout(()=>b.innerText=o, 2000); this.parentElement.style.display='none'">
+                                <span style="font-weight: 600; font-size: 13px; color: var(--text-main);">Download as
+                                    Image (PNG)</span>
+                            </div>
+                            <div style="height: 1px; background: var(--separator); margin: 2px 6px;"></div>
+                            <div class="mg-drop-item" style="padding: 10px 14px;"
+                                onclick="document.getElementById('btnDetDownloadCSV').click(); this.parentElement.style.display='none'">
+                                <span style="font-weight: 600; font-size: 13px; color: var(--text-main);">Export Raw
+                                    Data (CSV)</span>
+                            </div>
+                        </div>
+                        <button id="btnDetDownloadImage" style="display:none;"></button>
+                        <button id="btnDetDownloadCSV" style="display:none;"></button>
+                    </div>
+                </div>
+                <div class="recap-dash-right adaptive-columns">
+                    <div class="trolley-col">
+                        <div class="data-box theme-checked-red" id="boxRedChecked">
+                            <div class="data-box-title"><span style="color: var(--accent-red);">RED CHECKED</span> <span
+                                    style="background: rgba(239, 68, 68, 0.1); color: var(--accent-red); padding: 4px 10px; border-radius: 6px;"
+                                    id="hdrRedChecked">0</span></div>
+                            <div class="data-box-content" id="dataRedChecked"></div>
+                        </div>
+                        <div class="data-box theme-missing-red" id="boxRedMissing">
+                            <div class="data-box-title"><span style="color: var(--accent-red);">RED MISSING</span> <span
+                                    style="background: var(--accent-red); color: white; padding: 4px 10px; border-radius: 6px;"
+                                    id="hdrRedMissing">0</span></div>
+                            <div class="data-box-content" id="dataRedMissing"></div>
+                        </div>
+                    </div>
+                    <div class="trolley-col">
+                        <div class="data-box theme-checked-blue" id="boxBlueChecked">
+                            <div class="data-box-title"><span style="color: var(--accent-blue);">BLUE CHECKED</span>
+                                <span
+                                    style="background: rgba(37, 99, 235, 0.1); color: var(--accent-blue); padding: 4px 10px; border-radius: 6px;"
+                                    id="hdrBlueChecked">0</span>
+                            </div>
+                            <div class="data-box-content" id="dataBlueChecked"></div>
+                        </div>
+                        <div class="data-box theme-missing-blue" id="boxBlueMissing">
+                            <div class="data-box-title"><span style="color: var(--accent-blue);">BLUE MISSING</span>
+                                <span
+                                    style="background: var(--accent-blue); color: white; padding: 4px 10px; border-radius: 6px;"
+                                    id="hdrBlueMissing">0</span>
+                            </div>
+                            <div class="data-box-content" id="dataBlueMissing"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="trolleyResetModal" class="modal-overlay">
+        <div class="modal-box">
+            <div style="padding: 32px 32px 24px 32px;">
+                <h3 style="margin-bottom: 8px; font-size: 18px; font-weight: 700;">Reset Data?</h3>
+                <p style="color: var(--text-muted); font-size: 14px;">Data for this user will be permanently cleared.
+                </p>
+            </div>
+            <div style="display: flex; border-top: 1px solid var(--separator);">
+                <button class="btn" style="flex:1; border-radius:0; background:transparent; color:var(--text-main);"
+                    onclick="closeModal('trolleyResetModal')">Cancel</button>
+                <div style="width:1px; background:var(--separator);"></div>
+                <button class="btn" style="flex:1; border-radius:0; background:transparent; color:var(--accent-red);"
+                    onclick="trolleyConfirmReset()">Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="invExpModal" class="modal-overlay">
+        <div class="modal-box glass-panel" style="width: 360px;">
+            <button class="btn-close-modal" onclick="closeModal('invExpModal')"><svg viewBox="0 0 24 24" width="16"
+                    height="16" stroke="currentColor" stroke-width="2" fill="none">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg></button>
+            <div style="padding: 32px 32px 16px 32px;">
+                <h3 style="margin-bottom: 8px; font-size: 18px; font-weight: 700;">Expiration Date</h3>
+            </div>
+            <div style="padding: 0 32px 32px 32px; display: flex; gap: 12px;">
+                <select id="invMonth"
+                    style="flex:1; padding: 12px; border-radius: 8px; border: 1px solid var(--separator); background: var(--bg-main); color: var(--text-main); font-family: inherit; outline:none;">
+                    <option value="01">01 - JAN</option>
+                    <option value="02">02 - FEB</option>
+                    <option value="03">03 - MAR</option>
+                    <option value="04">04 - APR</option>
+                    <option value="05">05 - MAY</option>
+                    <option value="06">06 - JUN</option>
+                    <option value="07">07 - JUL</option>
+                    <option value="08">08 - AUG</option>
+                    <option value="09">09 - SEP</option>
+                    <option value="10">10 - OCT</option>
+                    <option value="11">11 - NOV</option>
+                    <option value="12">12 - DEC</option>
+                </select>
+                <select id="invYear"
+                    style="flex:1; padding: 12px; border-radius: 8px; border: 1px solid var(--separator); background: var(--bg-main); color: var(--text-main); font-family: inherit; outline:none;">
+                    <option value="2024">2024</option>
+                    <option value="2025">2025</option>
+                    <option value="2026">2026</option>
+                    <option value="2027">2027</option>
+                    <option value="2028">2028</option>
+                    <option value="2029">2029</option>
+                </select>
+            </div>
+            <div style="padding: 0 32px 32px 32px;"><button class="btn btn-primary" style="width:100%;"
+                    onclick="invConfirmEXP()">Confirm Date</button></div>
+        </div>
+    </div>
+
+    <div id="invEditModal" class="modal-overlay">
+        <div class="modal-box" style="width: 360px;">
+            <button class="btn-close-modal" onclick="closeModal('invEditModal')"><svg viewBox="0 0 24 24" width="16"
+                    height="16" stroke="currentColor" stroke-width="2" fill="none">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg></button>
+            <div style="padding: 32px 32px 16px 32px;">
+                <h3 style="margin-bottom: 8px; font-size: 18px; font-weight: 700;">Unlock Row</h3>
+            </div>
+            <div style="padding: 0 32px 32px 32px;">
+                <input type="password" id="invEditPasscodeInput"
+                    style="width:100%; padding: 12px; border-radius: 8px; border: 1px solid var(--separator); background: var(--bg-main); color: var(--text-main); font-family: inherit; outline:none; letter-spacing: 4px; margin-bottom: 16px;"
+                    placeholder="Passcode" onkeydown="if(event.key==='Enter') invConfirmEdit()">
+                <button class="btn btn-primary" style="width:100%;" onclick="invConfirmEdit()">Unlock</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="invDeleteModal" class="modal-overlay">
+        <div class="modal-box" style="width: 360px;">
+            <button class="btn-close-modal" onclick="closeModal('invDeleteModal')"><svg viewBox="0 0 24 24" width="16"
+                    height="16" stroke="currentColor" stroke-width="2" fill="none">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg></button>
+            <div style="padding: 32px 32px 16px 32px;">
+                <h3 style="margin-bottom: 8px; font-size: 18px; font-weight: 700; color: var(--accent-red);">Secure
+                    Delete</h3>
+            </div>
+            <div style="padding: 0 32px 32px 32px;">
+                <input type="password" id="invDeletePasscodeInput"
+                    style="width:100%; padding: 12px; border-radius: 8px; border: 1px solid var(--separator); background: var(--bg-main); color: var(--text-main); font-family: inherit; outline:none; letter-spacing: 4px; margin-bottom: 16px;"
+                    placeholder="Passcode" onkeydown="if(event.key==='Enter') invConfirmDelete()">
+                <button class="btn btn-red" style="width:100%; background: var(--accent-red); color:white;"
+                    onclick="invConfirmDelete()">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="scheduleSetupModal" class="modal-overlay">
+        <div class="modal-box" style="width: 360px;">
+            <button class="btn-close-modal" onclick="closeModal('scheduleSetupModal')"><svg viewBox="0 0 24 24"
+                    width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg></button>
+            <div style="padding: 32px 32px 16px 32px;">
+                <h3 style="margin-bottom: 8px; font-size: 18px; font-weight: 700;">Schedule Month</h3>
+            </div>
+            <div style="padding: 0 32px 32px 32px; display: flex; gap: 12px;">
+                <select id="schSetupMonth"
+                    style="flex:1; padding: 12px; border-radius: 8px; border: 1px solid var(--separator); background: var(--bg-main); color: var(--text-main); font-family: inherit; outline:none;">
+                    <option value="JAN">Jan</option>
+                    <option value="FEB">Feb</option>
+                    <option value="MAR" selected>Mar</option>
+                    <option value="APR">Apr</option>
+                    <option value="MAY">May</option>
+                    <option value="JUN">Jun</option>
+                    <option value="JUL">Jul</option>
+                    <option value="AUG">Aug</option>
+                    <option value="SEP">Sep</option>
+                    <option value="OCT">Oct</option>
+                    <option value="NOV">Nov</option>
+                    <option value="DEC">Dec</option>
+                </select>
+                <select id="schSetupYear"
+                    style="flex:1; padding: 12px; border-radius: 8px; border: 1px solid var(--separator); background: var(--bg-main); color: var(--text-main); font-family: inherit; outline:none;">
+                    <option value="2024">2024</option>
+                    <option value="2025">2025</option>
+                    <option value="2026" selected>2026</option>
+                    <option value="2027">2027</option>
+                </select>
+            </div>
+            <div style="padding: 0 32px 32px 32px;"><button class="btn btn-primary" style="width:100%;"
+                    onclick="triggerScheduleUpload()">Next</button></div>
+        </div>
+    </div>
+
+    <div id="fullScheduleModal" class="modal-overlay">
+        <div class="modal-box large glass-panel">
+            <button class="btn-close-modal" style="position:absolute; top:20px; right:20px; z-index:100;"
+                onclick="closeModal('fullScheduleModal')"><svg viewBox="0 0 24 24" width="16" height="16"
+                    stroke="currentColor" stroke-width="2" fill="none">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg></button>
+            <div style="padding: 32px;">
+                <h3 style="margin-bottom:0; font-size: 20px; font-weight: 700;">Full Month Roster</h3>
+            </div>
+            <div style="padding: 0 32px 32px 32px;">
+                <div class="full-sch-container" id="fullSchContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="checkerPipelineModal" class="modal-overlay">
+        <div class="modal-box glass-panel" style="width: 480px;">
+            <button class="btn-close-modal" onclick="closeModal('checkerPipelineModal')"><svg viewBox="0 0 24 24"
+                    width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg></button>
+            <div style="padding: 32px 32px 16px 32px;">
+                <h3 style="margin-bottom: 8px; font-size: 20px; font-weight: 800;">Data Pipeline Sync</h3>
+                <p style="color: var(--text-muted); font-size: 13px;">Upload the 4 required CSV files to combine and
+                    generate the report.</p>
+            </div>
+            <div style="padding: 0 32px 32px 32px; display: flex; flex-direction: column; gap: 12px;">
+                <div
+                    style="display:flex; justify-content:space-between; align-items:center; background:rgba(0,0,0,0.2); border:1px solid var(--separator); padding:12px 16px; border-radius:8px;">
+                    <div>
+                        <div style="font-size:11px; font-weight:800; color:var(--accent-red); margin-bottom:2px;">FILE 1
+                        </div>
+                        <div style="font-size:13px; font-weight:600; color:var(--text-main);" id="lbl_luar">Item di Luar
+                            Struk (Awaiting)</div>
+                    </div>
+                    <input type="file" id="fLuar" accept=".csv" style="display:none;"
+                        onchange="handleChkFile(event, 'luar')"><button class="btn btn-gray"
+                        style="padding:6px 12px; font-size:12px;"
+                        onclick="document.getElementById('fLuar').click()">Browse</button>
+                </div>
+                <div
+                    style="display:flex; justify-content:space-between; align-items:center; background:rgba(0,0,0,0.2); border:1px solid var(--separator); padding:12px 16px; border-radius:8px;">
+                    <div>
+                        <div style="font-size:11px; font-weight:800; color:var(--accent-orange); margin-bottom:2px;">
+                            FILE 2</div>
+                        <div style="font-size:13px; font-weight:600; color:var(--text-main);" id="lbl_kurang">Item
+                            Kurang Struk (Awaiting)</div>
+                    </div>
+                    <input type="file" id="fKurang" accept=".csv" style="display:none;"
+                        onchange="handleChkFile(event, 'kurang')"><button class="btn btn-gray"
+                        style="padding:6px 12px; font-size:12px;"
+                        onclick="document.getElementById('fKurang').click()">Browse</button>
+                </div>
+                <div
+                    style="display:flex; justify-content:space-between; align-items:center; background:rgba(0,0,0,0.2); border:1px solid var(--separator); padding:12px 16px; border-radius:8px;">
+                    <div>
+                        <div style="font-size:11px; font-weight:800; color:var(--accent-blue); margin-bottom:2px;">FILE
+                            3</div>
+                        <div style="font-size:13px; font-weight:600; color:var(--text-main);" id="lbl_lebih">Item Lebih
+                            Struk (Awaiting)</div>
+                    </div>
+                    <input type="file" id="fLebih" accept=".csv" style="display:none;"
+                        onchange="handleChkFile(event, 'lebih')"><button class="btn btn-gray"
+                        style="padding:6px 12px; font-size:12px;"
+                        onclick="document.getElementById('fLebih').click()">Browse</button>
+                </div>
+                <div
+                    style="display:flex; justify-content:space-between; align-items:center; background:rgba(0,0,0,0.2); border:1px solid var(--separator); padding:12px 16px; border-radius:8px;">
+                    <div>
+                        <div style="font-size:11px; font-weight:800; color:var(--accent-green); margin-bottom:2px;">FILE
+                            4</div>
+                        <div style="font-size:13px; font-weight:600; color:var(--text-main);" id="lbl_kasir">Master
+                            Kasir (Awaiting)</div>
+                    </div>
+                    <input type="file" id="fKasir" accept=".csv" style="display:none;"
+                        onchange="handleChkFile(event, 'kasir')"><button class="btn btn-gray"
+                        style="padding:6px 12px; font-size:12px;"
+                        onclick="document.getElementById('fKasir').click()">Browse</button>
+                </div>
+                <button id="btnProcessPipeline" class="btn btn-primary"
+                    style="width:100%; margin-top: 16px; padding:14px; font-size:14px; opacity: 0.5; pointer-events: none;"
+                    onclick="executeCheckerPipeline()">Initialize Data Merge</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="checkerTableModal" class="modal-overlay">
+        <div class="modal-box large glass-panel"
+            style="width: 95vw; max-width: 1200px; height: 85vh; display: flex; flex-direction: column; padding: 0; overflow: hidden;">
+            <div
+                style="padding: 24px 32px; border-bottom: 1px solid var(--separator); display: flex; justify-content: space-between; align-items: center; background: var(--card-bg);">
+                <div>
+                    <h3 style="margin: 0; font-size: 20px; font-weight: 800;">Full Audit Database</h3>
+                    <p style="margin: 4px 0 0 0; color: var(--text-muted); font-size: 13px;">Click any column header to
+                        sort data.</p>
+                </div>
+                <button class="btn-close-modal" style="position: static;" onclick="closeModal('checkerTableModal')"><svg
+                        viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg></button>
+            </div>
+            <div style="flex: 1; overflow-y: auto; padding: 0;">
+                <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                    <thead
+                        style="position: sticky; top: 0; background: var(--bg-main); z-index: 10; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                        <tr style="border-bottom: 2px solid var(--separator);">
+                            <th id="th-kasirID" class="chk-th"
+                                style="padding: 16px 20px; font-size: 11px; cursor: pointer; color: var(--text-muted);"
+                                onclick="sortChkTable('kasirID')">KASIR ID</th>
+                            <th id="th-kasirName" class="chk-th"
+                                style="padding: 16px 20px; font-size: 11px; cursor: pointer; color: var(--text-muted);"
+                                onclick="sortChkTable('kasirName')">NAMA KASIR</th>
+                            <th id="th-plu" class="chk-th"
+                                style="padding: 16px 20px; font-size: 11px; cursor: pointer; color: var(--text-muted);"
+                                onclick="sortChkTable('plu')">PLU / BRC</th>
+                            <th id="th-desc" class="chk-th"
+                                style="padding: 16px 20px; font-size: 11px; cursor: pointer; color: var(--text-muted);"
+                                onclick="sortChkTable('desc')">DESKRIPSI</th>
+                            <th id="th-selisih" class="chk-th"
+                                style="padding: 16px 20px; font-size: 11px; cursor: pointer; color: var(--text-muted); text-align: center;"
+                                onclick="sortChkTable('selisih')">QTY ERR</th>
+                            <th id="th-harga" class="chk-th"
+                                style="padding: 16px 20px; font-size: 11px; cursor: pointer; color: var(--text-muted); text-align: right;"
+                                onclick="sortChkTable('harga')">HARGA JUAL</th>
+                            <th id="th-rp" class="chk-th"
+                                style="padding: 16px 20px; font-size: 11px; cursor: pointer; color: var(--text-muted); text-align: right;"
+                                onclick="sortChkTable('rp')">LOSS (RP)</th>
+                            <th id="th-checker" class="chk-th"
+                                style="padding: 16px 20px; font-size: 11px; cursor: pointer; color: var(--text-muted); text-align: center;"
+                                onclick="sortChkTable('checker')">ID CHECKER</th>
+                        </tr>
+                    </thead>
+                    <tbody id="chkTableBody" style="font-size: 13px; font-weight: 600; color: var(--text-main);">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="processMemberModal" class="modal-overlay">
+        <div class="modal-box"
+            style="width: 520px; padding: 0; overflow: hidden; background: var(--card-bg); border-radius: 12px; border: 1px solid var(--separator); box-shadow: 0 20px 40px rgba(0,0,0,0.15);">
+            <div
+                style="padding: 20px 24px; border-bottom: 1px solid var(--separator); display: flex; justify-content: space-between; align-items: center; background: var(--bg-main);">
+                <h3
+                    style="margin: 0; font-size: 15px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-main);">
+                    Process Survey Data</h3>
+                <button class="btn-close-modal"
+                    style="position: static; padding: 4px; background: transparent; color: var(--text-muted);"
+                    onclick="closeModal('processMemberModal')">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <div
+                style="padding: 24px; display: flex; flex-direction: column; gap: 20px; max-height: 70vh; overflow-y: auto;">
+                <input type="hidden" id="procMemId">
+                <div
+                    style="background: var(--bg-main); border: 1px solid var(--separator); border-left: 4px solid var(--accent-blue); padding: 16px; border-radius: 6px;">
+                    <div style="font-size: 15px; font-weight: 800; color: var(--text-main); margin-bottom: 4px;"
+                        id="procStoreName">Store Name</div>
+                    <div style="font-size: 12px; font-weight: 600; color: var(--text-muted);" id="procOwnerLoc">Owner
+                        Name • Location</div>
+                </div>
+
+                <div style="display: flex; gap: 16px;">
+                    <div style="flex: 1;">
+                        <label
+                            style="display: block; font-size: 11px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px;">Advisor
+                            / Surveyor</label>
+                        <select id="procSurveyor"
+                            style="width: 100%; padding: 10px 12px; border-radius: 6px; border: 1px solid var(--separator); background: var(--bg-main); color: var(--text-main); font-size: 13px; font-weight: 700; outline: none; appearance: auto; cursor: pointer;">
+                        </select>
+                    </div>
+                    <div style="flex: 1;">
+                        <label
+                            style="display: block; font-size: 11px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px;">Survey
+                            Status</label>
+                        <select id="procStatus"
+                            style="width: 100%; padding: 10px 12px; border-radius: 6px; border: 1px solid var(--separator); background: var(--bg-main); color: var(--text-main); font-size: 13px; font-weight: 800; outline: none; appearance: auto; cursor: pointer;"
+                            onchange="toggleApproveOptions()">
+                            <option value="NOT SURVEYED">NOT SURVEYED</option>
+                            <option value="APPROVE" style="color: var(--accent-green);">APPROVE</option>
+                            <option value="NO RESPONSE" style="color: var(--accent-orange);">NO RESPONSE</option>
+                            <option value="REJECTED" style="color: var(--accent-red);">REJECTED</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label
+                        style="display: block; font-size: 11px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px;">Details
+                        / Notes</label>
+                    <textarea id="procDetails"
+                        style="width: 100%; padding: 12px; border-radius: 6px; border: 1px solid var(--separator); background: var(--bg-main); color: var(--text-main); font-size: 13px; font-family: inherit; font-weight: 500; min-height: 80px; resize: vertical; outline: none;"
+                        placeholder="Add survey remarks, reasons for rejection, or general notes..."></textarea>
+                </div>
+
+                <div id="approveOptionsBox"
+                    style="display: none; padding: 20px; border-radius: 6px; background: rgba(16,185,129,0.05); border: 1px solid rgba(16,185,129,0.3);">
+                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="var(--accent-green)" stroke-width="2"
+                            fill="none">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                        <span
+                            style="font-size: 12px; font-weight: 800; color: var(--accent-green); text-transform: uppercase; letter-spacing: 0.5px;">Approval
+                            Requirements</span>
+                    </div>
+                    <div style="margin-bottom: 16px;">
+                        <label
+                            style="display: block; font-size: 11px; font-weight: 800; color: var(--text-main); margin-bottom: 8px;">APPROVAL
+                            TYPE</label>
+                        <select id="procApproveType"
+                            style="width: 100%; padding: 10px 12px; border-radius: 4px; border: 1px solid var(--separator); background: var(--card-bg); color: var(--text-main); font-size: 13px; font-weight: 700; outline: none; appearance: auto; cursor: pointer;"
+                            onchange="toggleSurveyCodeInput()">
+                            <option value="INPUT SURVEY CODE">Provide Survey Code</option>
+                            <option value="REQUEST APPROVE BY MS">Request Approve by MS</option>
+                        </select>
+                    </div>
+                    <div style="display: flex; gap: 16px;">
+                        <div id="surveyCodeWrap" style="flex: 1;">
+                            <label
+                                style="display: block; font-size: 11px; font-weight: 800; color: var(--text-main); margin-bottom: 8px;">SURVEY
+                                CODE</label>
+                            <input type="text" id="procSurveyCode"
+                                style="width: 100%; padding: 10px 12px; border-radius: 4px; border: 1px solid var(--separator); background: var(--card-bg); color: var(--text-main); font-size: 13px; font-weight: 700; text-transform: uppercase; outline: none;"
+                                autocomplete="off" placeholder="E.g. SC-999">
+                        </div>
+                        <div style="flex: 1;">
+                            <label
+                                style="display: block; font-size: 11px; font-weight: 800; color: var(--text-main); margin-bottom: 8px;">MEMBER
+                                CODE</label>
+                            <input type="text" id="procMemberCode" maxlength="6"
+                                style="width: 100%; padding: 10px 12px; border-radius: 4px; border: 1px solid var(--separator); background: var(--card-bg); color: var(--text-main); font-size: 13px; font-weight: 700; text-transform: uppercase; outline: none;"
+                                autocomplete="off" placeholder="(Optional)">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                style="padding: 16px 24px; border-top: 1px solid var(--separator); background: var(--bg-main); display: flex; justify-content: flex-end; gap: 12px;">
+                <button class="btn btn-gray" style="padding: 10px 20px; font-size: 13px; font-weight: 700;"
+                    onclick="closeModal('processMemberModal')">Cancel</button>
+                <button class="btn btn-primary" style="padding: 10px 24px; font-size: 13px; font-weight: 700;"
+                    onclick="submitProcessMember()">Finalize Processing</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="trolleyUncheckedModal" class="modal-overlay" style="z-index: 2060;">
+        <div class="modal-box large glass-panel"
+            style="width: 90vw; max-width: 900px; max-height: 85vh; display: flex; flex-direction: column; padding: 0;">
+            <div
+                style="padding: 24px 32px; border-bottom: 1px solid var(--separator); display: flex; justify-content: space-between; align-items: center; background: var(--card-bg);">
+                <div>
+                    <h3 style="margin: 0; font-size: 20px; font-weight: 800;">Unchecked Trolley Report</h3>
+                    <p style="margin: 4px 0 0 0; font-size: 13px; color: var(--text-muted);">Identify trolleys that were
+                        never checked across all auditing sessions.</p>
+                </div>
+                <button class="btn-close-modal" onclick="closeModal('trolleyUncheckedModal')"
+                    style="position: static;"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor"
+                        stroke-width="2" fill="none">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg></button>
+            </div>
+
+            <div
+                style="padding: 20px 32px; display: flex; gap: 16px; align-items: center; border-bottom: 1px solid var(--separator); background: var(--bg-main);">
+                <select id="trolleyReportPeriod" class="flat-input"
+                    style="width: 250px; appearance: auto; font-weight: 700;" onchange="generateUncheckedReport()">
+                    <option value="7">Last 7 Days (Weekly)</option>
+                    <option value="30">Last 30 Days (Monthly)</option>
+                    <option value="90">Last 90 Days (Quarterly)</option>
+                </select>
+                <button class="btn btn-primary" onclick="downloadUncheckedReportCSV()">Export CSV Report</button>
+            </div>
+
+            <div id="uncheckedReportContent" style="padding: 32px; overflow-y: auto; flex: 1;">
+            </div>
+        </div>
+    </div>
+
+    <div id="newMemberModal" class="modal-overlay">
+        <div class="modal-box glass-panel"
+            style="width: 440px; max-height: 85vh; display: flex; flex-direction: column; overflow: hidden; background: var(--card-bg);">
+
+            <div
+                style="padding: 20px 24px; border-bottom: 1px solid var(--separator); display: flex; justify-content: space-between; align-items: center; background: var(--bg-main);">
+                <h3
+                    style="margin: 0; font-size: 16px; font-weight: 800; color: var(--text-main); text-transform: uppercase; letter-spacing: 0.5px;">
+                    New Submission</h3>
+                <button class="btn-close-modal" style="position: static; background: transparent;"
+                    onclick="closeModal('newMemberModal')">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <div style="padding: 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px;">
+                <div>
+                    <label
+                        style="display: block; font-size: 11px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px;">Store
+                        Name</label>
+                    <input type="text" id="regMemStore"
+                        style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--separator); background: var(--bg-main); color: var(--text-main); outline: none; font-family: inherit; font-size: 13px; font-weight: 600;"
+                        autocomplete="off" placeholder="E.g. Warung Ibu Ana">
+                </div>
+
+                <div style="display: flex; gap: 12px;">
+                    <div style="flex: 1;">
+                        <label
+                            style="display: block; font-size: 11px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px;">Owner
+                            Name</label>
+                        <input type="text" id="regMemName"
+                            style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--separator); background: var(--bg-main); color: var(--text-main); outline: none; font-family: inherit; font-size: 13px; font-weight: 600;"
+                            autocomplete="off" placeholder="Full Name">
+                    </div>
+                    <div style="flex: 1;">
+                        <label
+                            style="display: block; font-size: 11px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px;">Mobile
+                            Number</label>
+                        <input type="number" id="regMemPhone"
+                            style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--separator); background: var(--bg-main); color: var(--text-main); outline: none; font-family: inherit; font-size: 13px; font-weight: 600;"
+                            autocomplete="off" placeholder="0812...">
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 12px;">
+                    <div style="flex: 1;">
+                        <label
+                            style="display: block; font-size: 11px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px;">Business
+                            Type</label>
+                        <select id="regMemType"
+                            style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--separator); background: var(--bg-main); color: var(--text-main); outline: none; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; appearance: none; -webkit-appearance: none;">
+                            <option value="">Select Type...</option>
+                            <option value="RETAIL">RETAIL</option>
+                            <option value="HOREKA">HOREKA</option>
+                        </select>
+                    </div>
+                    <div style="flex: 1;">
+                        <label
+                            style="display: block; font-size: 11px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px;">Length
+                            of Biz</label>
+                        <select id="regMemLength"
+                            style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--separator); background: var(--bg-main); color: var(--text-main); outline: none; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; appearance: none; -webkit-appearance: none;">
+                            <option value="">Select Length...</option>
+                            <option value="< 3 Months">Less than 3 months</option>
+                            <option value="> 3 Months">> More than 3 month</option>
+                            <option value="> 1 Year">> More than 1 Year</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label
+                        style="display: block; font-size: 11px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px;">Registration
+                        Source</label>
+                    <select id="regMemVia"
+                        style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--separator); background: var(--bg-main); color: var(--text-main); outline: none; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; appearance: none; -webkit-appearance: none;">
+                        <option value="SURVEY FORM" selected>SURVEY FORM</option>
+                    </select>
+                </div>
+
+                <div
+                    style="padding: 16px; background: rgba(37, 99, 235, 0.05); border: 1px solid rgba(37, 99, 235, 0.2); border-radius: 12px; display: flex; flex-direction: column; gap: 12px;">
+                    <div
+                        style="font-size: 11px; font-weight: 800; color: var(--accent-blue); text-transform: uppercase; letter-spacing: 0.5px;">
+                        Location</div>
+                    <select id="regMemRegency"
+                        style="width: 100%; padding: 10px 12px; border-radius: 6px; border: 1px solid var(--separator); background: var(--card-bg); color: var(--text-main); outline: none; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; appearance: none; -webkit-appearance: none;"
+                        onchange="updateBaliDropdowns('regency')">
+                        <option value="">Select Regency...</option>
+                    </select>
+                    <select id="regMemDistrict"
+                        style="width: 100%; padding: 10px 12px; border-radius: 6px; border: 1px solid var(--separator); background: var(--card-bg); color: var(--text-main); outline: none; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; appearance: none; -webkit-appearance: none;"
+                        onchange="updateBaliDropdowns('district')" disabled>
+                        <option value="">Select District...</option>
+                    </select>
+                    <select id="regMemVillage"
+                        style="width: 100%; padding: 10px 12px; border-radius: 6px; border: 1px solid var(--separator); background: var(--card-bg); color: var(--text-main); outline: none; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; appearance: none; -webkit-appearance: none;"
+                        disabled>
+                        <option value="">Select Village...</option>
+                    </select>
+                </div>
+            </div>
+
+            <div
+                style="padding: 16px 24px; border-top: 1px solid var(--separator); background: var(--bg-main); display: flex; justify-content: flex-end;">
+                <button class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 14px; font-weight: 700;"
+                    onclick="submitNewMember()">Submit Application</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/core/1_config.js"></script>
+    <script src="js/core/2_auth.js"></script>
+    <script src="js/core/3_navigation.js"></script>
+
+    <script src="js/apps/app_dashboard.js"></script>
+    <script src="js/apps/app_trolley.js"></script>
+    <script src="js/apps/app_inventory.js"></script>
+    <script src="js/apps/app_schedule.js"></script>
+    <script src="js/apps/app_mastergift.js"></script>
+    <script src="js/apps/app_checker.js"></script>
+    <script src="js/apps/app_members.js"></script>
+    <script src="js/apps/app_map.js"></script>
+</body>
+
+</html>

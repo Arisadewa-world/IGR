@@ -1,0 +1,88 @@
+<div class="page-header" style="margin-bottom: 32px;">
+    <h1>Command Center</h1>
+    <p>Real-time enterprise telemetry and operational metrics.</p>
+</div>
+<div class="fintech-grid">
+    <div class="glass-panel ft-widget"
+        style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: var(--text-main); color: var(--bg-main); padding: 32px 24px;">
+        <div style="display: flex; align-items: baseline; justify-content: center; gap: 8px; margin-bottom: 12px;">
+            <div id="ftTimeHrMin"
+                style="font-size: 56px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -2px;">
+                --:--</div>
+            <div id="ftAmPm" style="font-size: 16px; font-weight: 700; opacity: 0.8; letter-spacing: 1px;">AM
+            </div>
+        </div>
+        <div style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.6;"
+            id="ftDate">Loading Date...</div>
+    </div>
+    <div class="glass-panel ft-widget" style="display: flex; flex-direction: column; justify-content: space-between;">
+        <div class="ft-title">Upcoming Event</div>
+        <div id="ftNextEvent" style="display: flex; flex-direction: column; gap: 8px;">
+            <div
+                style="font-size: 24px; font-weight: 800; color: var(--text-main); line-height: 1.1; letter-spacing: -0.5px;">
+                Scanning...</div>
+            <div style="font-size: 12px; font-weight: 600; color: var(--text-muted);">Syncing with
+                national database</div>
+        </div>
+    </div>
+    <div class="glass-panel ft-widget" style="cursor: pointer;" onclick="openApp('scheduleView')">
+        <div class="ft-title">Today's Active Roster <span style="float:right; font-size:16px;">›</span></div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 16px;">
+            <div class="ft-stat-box">
+                <div class="ft-stat-val" id="ftShiftP">0</div>
+                <div class="ft-stat-lbl">MORNING</div>
+            </div>
+            <div class="ft-stat-box">
+                <div class="ft-stat-val" id="ftShiftT">0</div>
+                <div class="ft-stat-lbl">MIDDLE</div>
+            </div>
+            <div class="ft-stat-box">
+                <div class="ft-stat-val" id="ftShiftS">0</div>
+                <div class="ft-stat-lbl">EVENING</div>
+            </div>
+        </div>
+        <div
+            style="font-size: 12px; font-weight: 600; color: var(--text-muted); border-top: 1px solid var(--separator); padding-top: 12px;">
+            Supervisor: <span id="ftShiftSPV" style="color: var(--text-main); font-weight: 800;">-</span>
+        </div>
+    </div>
+    <div class="glass-panel ft-widget"
+        style="display: flex; flex-direction: column; justify-content: space-between; border: 1px solid rgba(239, 68, 68, 0.2); background: rgba(239, 68, 68, 0.02);">
+        <div class="ft-title" style="color: var(--accent-red);">Critical Expiry Alert</div>
+        <div style="display: flex; align-items: baseline; gap: 12px;">
+            <div id="ftInvCrit" style="font-size: 48px; font-weight: 800; color: var(--accent-red); line-height: 1;">
+                0</div>
+            <div style="font-size: 12px; font-weight: 600; color: var(--text-muted); max-width: 100px;">
+                Items expiring within 60 days</div>
+        </div>
+    </div>
+    <div class="glass-panel ft-widget span-2">
+        <div class="ft-title" style="display: flex; justify-content: space-between;">
+            <span>Top Promo Out</span>
+            <span id="ftPromoMonth" style="font-weight: 500; color: var(--text-muted);">--</span>
+        </div>
+        <div id="ftPromoBar"
+            style="display: flex; flex-direction: column; gap: 12px; flex: 1; justify-content: center;">
+            <div style="font-size: 13px; font-weight: 600; color: var(--text-muted); text-align: center;">
+                Awaiting DB Sync...</div>
+        </div>
+    </div>
+    <div class="glass-panel ft-widget span-2" style="display: flex; flex-direction: column;">
+        <div class="ft-title">Top PLU Out</div>
+        <div style="display: flex; align-items: center; gap: 32px; flex: 1;">
+            <div class="donut-chart" id="ftPluDonut" style="width: 110px; height: 110px;"></div>
+            <div id="ftPluLegend" style="flex: 1; display: flex; flex-direction: column; gap: 10px;">
+                <div style="font-size: 13px; font-weight: 600; color: var(--text-muted);">Awaiting
+                    DB Sync...</div>
+            </div>
+        </div>
+    </div>
+    <div class="glass-panel ft-widget span-4">
+        <div class="ft-title">Latest SO Trolley Audit</div>
+        <div id="ftTrolleyResult"
+            style="display: flex; justify-content: space-between; align-items: center; padding-top: 8px;">
+            <div style="font-size: 13px; font-weight: 600; color: var(--text-muted);">Fetching vault
+                data...</div>
+        </div>
+    </div>
+</div>

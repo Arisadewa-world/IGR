@@ -1,0 +1,113 @@
+                    <div class="page-header">
+                        <h1>SO Trolley</h1>
+                        <p>Real-time checkpoint sync and management.</p>
+                    </div>
+                    <div style="display: flex; gap: 24px; align-items: stretch;">
+                        <div class="glass-panel" style="padding: 24px; flex: 1;">
+                            <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
+                                <div style="font-weight: 600; font-size: 14px; color: var(--text-muted);">Team / User:
+                                </div>
+                                <input type="text" id="trolleyUser"
+                                    style="flex:1; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--separator); background: var(--bg-main); font-family: inherit; font-weight: 600; font-size: 14px; color: var(--text-main); outline:none;"
+                                    onkeydown="if(event.key==='Enter') trolleySwitchUser()">
+                                <button class="btn btn-primary" onclick="trolleySwitchUser()">Switch Profile</button>
+                            </div>
+                            <div
+                                style="display: flex; gap: 32px; margin-bottom: 24px; border-top: 1px solid var(--separator); border-bottom: 1px solid var(--separator); padding: 24px 0;">
+                                <div style="flex:1;">
+                                    <div
+                                        style="font-size:12px; color:var(--text-main); font-weight:600; margin-bottom:8px;">
+                                        <span class="status-dot" style="background:var(--accent-red);"></span> RED
+                                        (<span id="rCount">0</span>/<span id="lblMaxRed">450</span>)
+                                    </div>
+                                    <div class="stat-bar">
+                                        <div id="rBar" class="stat-fill"
+                                            style="background:var(--accent-red); width:0%;"></div>
+                                    </div>
+                                </div>
+                                <div style="flex:1;">
+                                    <div
+                                        style="font-size:12px; color:var(--text-main); font-weight:600; margin-bottom:8px;">
+                                        <span class="status-dot" style="background:var(--accent-blue);"></span> BLUE
+                                        (<span id="bCount">0</span>/<span id="lblMaxBlue">250</span>)
+                                    </div>
+                                    <div class="stat-bar">
+                                        <div id="bBar" class="stat-fill"
+                                            style="background:var(--accent-blue); width:0%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 16px;">
+                                <button class="btn btn-gray" style="flex:1; display: flex; align-items: center; justify-content: center; gap: 8px;" onclick="trolleyDownload()">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                        <polyline points="7 10 12 15 17 10"></polyline>
+                                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                                    </svg>
+                                    Download
+                                </button>
+                                <button class="btn" style="flex:1; background: var(--text-main); color: var(--bg-main);"
+                                    onclick="openAnalyticsHub()">View Analytics History</button>
+                                <button class="btn btn-red" style="flex:1;"
+                                    onclick="if(!tUser){alert('Please enter a User and click Switch first.'); return;} openModal('trolleyResetModal')">Reset
+                                    Data</button>
+                            </div>
+                        </div>
+                        <div class="glass-panel"
+                            style="padding: 24px; width: 300px; display: flex; flex-direction: column;">
+                            <div
+                                style="font-weight: 600; font-size: 12px; color: var(--text-muted); margin-bottom: 16px; text-transform: uppercase;">
+                                Rapid Check</div>
+                            <input type="number" id="trolleyRapidInput"
+                                style="width: 100%; padding: 20px; border-radius: 12px; border: 1px solid var(--separator); background: var(--bg-main); font-family: inherit; font-weight: 700; font-size: 24px; color: var(--text-main); text-align: center; outline:none; margin-bottom: auto;"
+                                placeholder="000" onkeydown="if(event.key==='Enter') rapidCheckTrolley()">
+                        </div>
+                    </div>
+                    <div class="trolley-grid" id="trolleyGrid"></div>
+                    <div id="analyticsHubView"
+                        style="display: none; flex-direction: column; height: 100%; opacity: 0; transition: opacity 0.3s ease;">
+                        <div style="display: flex; align-items: center; gap: 24px; margin-bottom: 24px;">
+                            <button class="btn btn-gray" onclick="closeAnalyticsHub()"
+                                style="padding: 10px 20px; display: flex; align-items: center; gap: 8px;">
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2"
+                                    fill="none">
+                                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                                    <polyline points="12 19 5 12 12 5"></polyline>
+                                </svg> Back to Scanner
+                            </button>
+                            <div>
+                                <h2
+                                    style="margin: 0; font-size: 24px; font-weight: 800; color: var(--text-main); letter-spacing: -0.5px;">
+                                    Analytics Hub</h2>
+                                <p style="margin: 0; font-size: 12px; font-weight: 600; color: var(--text-muted);">
+                                    Master vault records and performance telemetry.</p>
+                            </div>
+                            <div style="margin-left: auto;">
+                                <button class="btn btn-primary" style="padding: 10px 20px; font-weight: 700;"
+                                    onclick="openUncheckedReportModal()">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor"
+                                        stroke-width="2" fill="none" style="margin-right: 8px; vertical-align: -3px;">
+                                        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                                    </svg>
+                                    Unchecked Report (7D / 30D)
+                                </button>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 24px; flex: 1; overflow: hidden;">
+                            <div class="glass-panel"
+                                style="width: 340px; display: flex; flex-direction: column; overflow: hidden; padding: 0;">
+                                <div
+                                    style="padding: 20px; border-bottom: 1px solid var(--separator); font-weight: 800; color: var(--text-main); font-size: 14px; letter-spacing: 0.5px; display: flex; justify-content: space-between;">
+                                    <span>AUDIT HISTORY</span><span id="hubTotalCount"
+                                        style="color: var(--accent-blue);">0</span>
+                                </div>
+                                <div id="analyticsMasterList" style="flex: 1; overflow-y: auto; padding: 12px;"></div>
+                            </div>
+                            <div class="glass-panel" id="analyticsDetailPanel"
+                                style="flex: 1; overflow-y: auto; padding: 32px;">
+                                <div
+                                    style="height: 100%; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-weight: 600;">
+                                    Select an audit from the left to view telemetry.</div>
+                            </div>
+                        </div>
+                    </div>

@@ -1,0 +1,270 @@
+                    <div class="page-header" style="margin-bottom: 24px;">
+                        <h1>Enterprise Settings</h1>
+                        <p>System configuration, access control, and master databases.</p>
+                    </div>
+
+                    <div class="glass-panel"
+                        style="display: flex; height: calc(100vh - 180px); padding: 0; overflow: hidden; border-radius: 16px;">
+
+                        <div
+                            style="width: 260px; display: flex; flex-direction: column; background: rgba(0,0,0,0.05); border-right: 1px solid var(--separator); padding: 24px 16px;">
+                            <div
+                                style="font-size: 11px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 16px; padding-left: 8px; letter-spacing: 1px;">
+                                Administration</div>
+
+                            <button class="settings-nav-btn active" id="btnCfgAccount"
+                                onclick="switchSettingsTab('Account')">
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2"
+                                    fill="none" style="margin-right: 12px;">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg> Accounts & Roles
+                            </button>
+                            <button class="settings-nav-btn" id="btnCfgTrolley" onclick="switchSettingsTab('Trolley')">
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2"
+                                    fill="none" style="margin-right: 12px;">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="9" y1="3" x2="9" y2="21"></line>
+                                </svg> Trolley Limits
+                            </button>
+                            <button class="settings-nav-btn" id="btnCfgDb" onclick="switchSettingsTab('Db')">
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2"
+                                    fill="none" style="margin-right: 12px;">
+                                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                                </svg> Databases (Sync)
+                            </button>
+                            <button class="settings-nav-btn" id="btnCfgLogs" onclick="switchSettingsTab('Logs')">
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2"
+                                    fill="none" style="margin-right: 12px;">
+                                    <polyline points="4 17 10 11 4 5"></polyline>
+                                    <line x1="12" y1="19" x2="20" y2="19"></line>
+                                </svg> System Logs
+                            </button>
+                        </div>
+
+                        <div style="flex: 1; overflow-y: auto; padding: 32px; background: var(--bg-main);">
+
+                            <div id="tabCfgAccount" class="settings-panel active">
+                                <h2
+                                    style="font-size: 24px; font-weight: 700; margin-bottom: 24px; letter-spacing: -0.5px;">
+                                    Access Management</h2>
+
+                                <div
+                                    style="border: 1px solid rgba(37, 99, 235, 0.3); background: rgba(37, 99, 235, 0.05); border-radius: 16px; padding: 24px; margin-bottom: 32px;">
+                                    <div
+                                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                                        <div
+                                            style="font-size: 14px; font-weight: 800; color: var(--accent-blue); text-transform: uppercase; letter-spacing: 0.5px;">
+                                            Pending Access Requests</div>
+                                        <span id="pendingRequestCount"
+                                            style="background: var(--accent-blue); color: white; padding: 4px 10px; border-radius: 12px; font-size: 13px; font-weight: 800;">0</span>
+                                    </div>
+                                    <div id="accessRequestsContainer"
+                                        style="display: flex; flex-direction: column; gap: 12px; max-height: 250px; overflow-y: auto;">
+                                        <div style="color: var(--text-muted); font-size: 13px; font-weight: 500;">No
+                                            pending requests.</div>
+                                    </div>
+                                </div>
+
+                                <div
+                                    style="border: 1px solid var(--separator); background: var(--card-bg); border-radius: 16px; padding: 24px;">
+                                    <div
+                                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                                        <div
+                                            style="font-size: 14px; font-weight: 800; color: var(--text-main); text-transform: uppercase; letter-spacing: 0.5px;">
+                                            Active Roster (<span id="totalUserCount">0</span>)</div>
+                                        <button class="btn btn-green"
+                                            style="padding: 8px 16px; font-size: 13px; font-weight: 700;"
+                                            onclick="openModal('newUserModal')">+ Add User Manually</button>
+                                    </div>
+                                    <div id="userRosterContainer"
+                                        style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-height: 400px; overflow-y: auto; padding-right: 8px;">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="tabCfgTrolley" class="settings-panel" style="display: none;">
+                                <h2
+                                    style="font-size: 24px; font-weight: 700; margin-bottom: 24px; letter-spacing: -0.5px;">
+                                    Trolley Configuration</h2>
+                                <div
+                                    style="border: 1px solid var(--separator); background: var(--card-bg); border-radius: 16px; padding: 24px; max-width: 500px;">
+                                    <div class="input-row" style="margin-bottom: 16px;"><label
+                                            style="font-weight: 600;">Max Red Trolleys</label><input type="number"
+                                            id="cfgMaxRed" class="rtl flat-input"
+                                            style="width: 100px; text-align: center;" onblur="updateLimits()"></div>
+                                    <div class="input-row"><label style="font-weight: 600;">Max Blue
+                                            Trolleys</label><input type="number" id="cfgMaxBlue" class="rtl flat-input"
+                                            style="width: 100px; text-align: center;" onblur="updateLimits()"></div>
+                                </div>
+                            </div>
+
+                            <div id="tabCfgDb" class="settings-panel" style="display: none;">
+                                <h2
+                                    style="font-size: 24px; font-weight: 700; margin-bottom: 24px; letter-spacing: -0.5px;">
+                                    Global Database Sync</h2>
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+                                    <div
+                                        style="border: 1px solid var(--separator); background: var(--card-bg); border-radius: 16px; padding: 24px;">
+                                        <input type="file" id="barcodeUpload" accept=".csv" style="display:none;"
+                                            onchange="loadBarcodeDB(event)">
+                                        <div class="input-row"
+                                            style="cursor: pointer; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--separator);"
+                                            onclick="document.getElementById('barcodeUpload').click()">
+                                            <label style="color: var(--accent-blue); font-weight: 700;">Upload Barcode
+                                                DB (.csv)</label><span style="color: var(--text-muted);">›</span>
+                                        </div>
+                                        <div class="input-row" style="margin-bottom: 12px;"><label
+                                                style="font-weight: 600;">Status</label><span id="settingsDbStatusBc"
+                                                style="color: var(--text-main); font-weight: 700; background: rgba(0,0,0,0.2); padding: 4px 10px; border-radius: 6px;">Loading...</span>
+                                        </div>
+                                        <div class="input-row" style="cursor: pointer;" onclick="clearBarcodeDB()">
+                                            <label style="color: var(--accent-red); font-weight: 700;">Clear Barcode
+                                                DB</label>
+                                        </div>
+                                    </div>
+
+                                    <div
+                                        style="border: 1px solid var(--separator); background: var(--card-bg); border-radius: 16px; padding: 24px;">
+                                        <input type="file" id="promoUpload" accept=".csv" style="display:none;"
+                                            onchange="loadPromoDB(event)">
+                                        <div class="input-row"
+                                            style="cursor: pointer; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--separator);"
+                                            onclick="document.getElementById('promoUpload').click()">
+                                            <label style="color: var(--accent-blue); font-weight: 700;">Upload Promo DB
+                                                (.csv)</label><span style="color: var(--text-muted);">›</span>
+                                        </div>
+                                        <div class="input-row" style="margin-bottom: 12px;"><label
+                                                style="font-weight: 600;">Status</label><span id="settingsDbStatusPr"
+                                                style="color: var(--text-main); font-weight: 700; background: rgba(0,0,0,0.2); padding: 4px 10px; border-radius: 6px;">Loading...</span>
+                                        </div>
+                                        <div class="input-row" style="cursor: pointer;" onclick="clearPromoDB()">
+                                            <label style="color: var(--accent-red); font-weight: 700;">Clear Promo
+                                                DB</label>
+                                        </div>
+                                    </div>
+
+                                    <div
+                                        style="border: 1px solid var(--separator); background: var(--card-bg); border-radius: 16px; padding: 24px;">
+                                        <input type="file" id="scheduleUpload" accept=".csv" style="display:none;"
+                                            onchange="loadScheduleDB(event)">
+                                        <div class="input-row"
+                                            style="cursor: pointer; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--separator);"
+                                            onclick="openModal('scheduleSetupModal')">
+                                            <label style="color: var(--accent-blue); font-weight: 700;">Upload Roster DB
+                                                (.csv)</label><span style="color: var(--text-muted);">›</span>
+                                        </div>
+                                        <div class="input-row" style="margin-bottom: 12px;"><label
+                                                style="font-weight: 600;">Status</label><span id="settingsDbStatusSch"
+                                                style="color: var(--text-main); font-weight: 700; background: rgba(0,0,0,0.2); padding: 4px 10px; border-radius: 6px;">Loading...</span>
+                                        </div>
+                                        <div class="input-row" style="cursor: pointer;" onclick="clearScheduleDB()">
+                                            <label style="color: var(--accent-red); font-weight: 700;">Clear Roster
+                                                DB</label>
+                                        </div>
+                                    </div>
+
+                                    <div
+                                        style="border: 1px solid var(--separator); background: var(--card-bg); border-radius: 16px; padding: 24px;">
+                                        <div
+                                            style="font-size: 14px; font-weight: 800; margin-bottom: 16px; color: var(--text-main);">
+                                            Geospatial Data (GeoJSON)</div>
+
+                                        <div
+                                            style="margin-bottom: 16px; padding: 12px; border: 1px dashed var(--separator); border-radius: 8px;">
+                                            <div
+                                                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                                                <span style="font-weight: 700; font-size: 13px;">Kabupaten
+                                                    (Regency)</span>
+                                                <span id="geoStatusRegency"
+                                                    style="font-size: 11px; padding: 2px 6px; border-radius: 4px; background: rgba(0,0,0,0.1); color: var(--text-muted);">Checking...</span>
+                                            </div>
+                                            <div id="geoPreviewRegency"
+                                                style="font-size: 11px; color: var(--text-muted); margin-bottom: 12px; font-family: monospace; max-height: 40px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;">
+                                                -</div>
+                                            <input type="file" id="geoRegencyUp" accept=".geojson,.json"
+                                                style="display:none;" onchange="uploadGeoJSON(event, 'regency')">
+                                            <button class="btn btn-gray"
+                                                style="width:100%; justify-content: space-between;"
+                                                onclick="document.getElementById('geoRegencyUp').click()">Upload File
+                                                <span>›</span></button>
+                                        </div>
+
+                                        <div
+                                            style="margin-bottom: 16px; padding: 12px; border: 1px dashed var(--separator); border-radius: 8px;">
+                                            <div
+                                                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                                                <span style="font-weight: 700; font-size: 13px;">Kecamatan
+                                                    (District)</span>
+                                                <span id="geoStatusDistrict"
+                                                    style="font-size: 11px; padding: 2px 6px; border-radius: 4px; background: rgba(0,0,0,0.1); color: var(--text-muted);">Checking...</span>
+                                            </div>
+                                            <div id="geoPreviewDistrict"
+                                                style="font-size: 11px; color: var(--text-muted); margin-bottom: 12px; font-family: monospace; max-height: 40px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;">
+                                                -</div>
+                                            <input type="file" id="geoDistrictUp" accept=".geojson,.json"
+                                                style="display:none;" onchange="uploadGeoJSON(event, 'district')">
+                                            <button class="btn btn-gray"
+                                                style="width:100%; justify-content: space-between;"
+                                                onclick="document.getElementById('geoDistrictUp').click()">Upload File
+                                                <span>›</span></button>
+                                        </div>
+
+                                        <div
+                                            style="margin-bottom: 16px; padding: 12px; border: 1px dashed var(--separator); border-radius: 8px;">
+                                            <div
+                                                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                                                <span style="font-weight: 700; font-size: 13px;">Kelurahan
+                                                    (Village)</span>
+                                                <span id="geoStatusVillage"
+                                                    style="font-size: 11px; padding: 2px 6px; border-radius: 4px; background: rgba(0,0,0,0.1); color: var(--text-muted);">Checking...</span>
+                                            </div>
+                                            <div id="geoPreviewVillage"
+                                                style="font-size: 11px; color: var(--text-muted); margin-bottom: 12px; font-family: monospace; max-height: 40px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;">
+                                                -</div>
+                                            <input type="file" id="geoVillageUp" accept=".geojson,.json" multiple
+                                                style="display:none;" onchange="uploadGeoJSON(event, 'village')">
+                                            <button class="btn btn-gray"
+                                                style="width:100%; justify-content: space-between;"
+                                                onclick="document.getElementById('geoVillageUp').click()">Upload
+                                                Kelurahan DB (Multi-Select)
+                                                <span>›</span></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="tabCfgLogs" class="settings-panel" style="display: none;">
+                                <div
+                                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                                    <h2 style="font-size: 24px; font-weight: 700; letter-spacing: -0.5px; margin: 0;">
+                                        Security & Audit Logs</h2>
+                                    <div class="search-wrap"
+                                        style="width: 300px; padding: 8px 16px; border: 1px solid var(--separator); background: var(--card-bg);">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="var(--text-muted)"
+                                            stroke-width="2" fill="none">
+                                            <circle cx="11" cy="11" r="8"></circle>
+                                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                        </svg>
+                                        <input type="text" id="logSearchInput"
+                                            placeholder="Search user, action, or date..." style="font-size: 13px;"
+                                            oninput="filterSystemLogs()">
+                                    </div>
+                                </div>
+                                <div
+                                    style="border: 1px solid var(--separator); background: var(--card-bg); border-radius: 16px; padding: 24px;">
+                                    <div
+                                        style="font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 16px;">
+                                        Retaining 30 days of telemetry. Older data is purged automatically.</div>
+                                    <div id="sysHistoryContainer"
+                                        style="display: flex; flex-direction: column; gap: 8px;">
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>

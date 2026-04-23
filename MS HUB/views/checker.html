@@ -1,0 +1,111 @@
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px;">
+                        <div class="page-header" style="margin-bottom: 0;">
+                            <h1>Checker Report</h1>
+                            <p>Automated cashier error telemetry and validation.</p>
+                        </div>
+                        <div style="display: flex; gap: 12px; align-items: center;">
+                            <button class="btn btn-gray" onclick="openCheckerTable()">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2"
+                                    fill="none" style="margin-right: 8px; vertical-align: -3px;">
+                                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                                </svg>
+                                View Full Data
+                            </button>
+                            <div style="position: relative;">
+                                <button id="btnChkExport" class="btn btn-gray"
+                                    onclick="let m = document.getElementById('chkExportMenu'); m.style.display = m.style.display==='block' ? 'none' : 'block';">
+                                    Export ▾
+                                </button>
+                                <div id="chkExportMenu" class="glass-panel"
+                                    style="display: none; position: absolute; top: 100%; right: 0; margin-top: 8px; width: 180px; z-index: 1000; padding: 6px;">
+                                    <div style="padding: 10px 14px; cursor: pointer; border-radius: 8px; font-size: 13px; font-weight: 700; color: var(--text-main); transition: 0.2s;"
+                                        onmouseover="this.style.background='var(--separator)'"
+                                        onmouseout="this.style.background='transparent'"
+                                        onclick="exportCheckerImage(); this.parentElement.style.display='none'">Download
+                                        Image</div>
+                                    <div style="padding: 10px 14px; cursor: pointer; border-radius: 8px; font-size: 13px; font-weight: 700; color: var(--text-main); transition: 0.2s;"
+                                        onmouseover="this.style.background='var(--separator)'"
+                                        onmouseout="this.style.background='transparent'"
+                                        onclick="exportCheckerCSV(); this.parentElement.style.display='none'">Export Raw
+                                        CSV</div>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" onclick="openModal('checkerPipelineModal')">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2"
+                                    fill="none" style="margin-right: 8px; vertical-align: -3px;">
+                                    <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                                </svg>
+                                Run Pipeline
+                            </button>
+                            <button class="btn btn-red" onclick="clearCheckerDB()">Clear</button>
+                        </div>
+                    </div>
+
+                    <div id="checkerCaptureArea" style="transition: all 0.3s ease;">
+                        <div
+                            style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 32px;">
+                            <div class="glass-panel" style="padding: 24px; border-left: 4px solid var(--accent-red);">
+                                <div
+                                    style="font-size: 11px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px;">
+                                    Total Rp Loss</div>
+                                <div id="chkTotalRp"
+                                    style="font-size: 32px; font-weight: 800; color: var(--accent-red); line-height: 1;">
+                                    Rp 0</div>
+                            </div>
+                            <div class="glass-panel"
+                                style="padding: 24px; border-left: 4px solid var(--accent-orange);">
+                                <div
+                                    style="font-size: 11px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px;">
+                                    Total Mistakes</div>
+                                <div id="chkTotalMistakes"
+                                    style="font-size: 32px; font-weight: 800; color: var(--text-main); line-height: 1;">
+                                    0</div>
+                            </div>
+                            <div class="glass-panel" style="padding: 24px; border-left: 4px solid var(--accent-blue);">
+                                <div
+                                    style="font-size: 11px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px;">
+                                    Cashiers Involved</div>
+                                <div id="chkTotalCashiers"
+                                    style="font-size: 32px; font-weight: 800; color: var(--text-main); line-height: 1;">
+                                    0</div>
+                            </div>
+                            <div class="glass-panel" style="padding: 24px; border-left: 4px solid var(--accent-green);">
+                                <div
+                                    style="font-size: 11px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px;">
+                                    Active Checkers</div>
+                                <div id="chkTotalCheckers"
+                                    style="font-size: 32px; font-weight: 800; color: var(--text-main); line-height: 1;">
+                                    0</div>
+                            </div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
+                            <div class="glass-panel" style="padding: 32px;">
+                                <div
+                                    style="font-size: 14px; font-weight: 800; color: var(--text-main); margin-bottom: 24px; text-transform: uppercase;">
+                                    Top 5 Cashiers (Highest Rp Loss)</div>
+                                <div id="chkChartKasirRp"></div>
+                            </div>
+                            <div class="glass-panel" style="padding: 32px;">
+                                <div
+                                    style="font-size: 14px; font-weight: 800; color: var(--text-main); margin-bottom: 24px; text-transform: uppercase;">
+                                    Top 5 Cashiers (Mistake Count)</div>
+                                <div id="chkChartKasirCount"></div>
+                            </div>
+                            <div class="glass-panel" style="padding: 32px;">
+                                <div
+                                    style="font-size: 14px; font-weight: 800; color: var(--text-main); margin-bottom: 24px; text-transform: uppercase;">
+                                    Top 5 Items (Highest Rp Loss)</div>
+                                <div id="chkChartItemRp"></div>
+                            </div>
+                            <div class="glass-panel" style="padding: 32px;">
+                                <div
+                                    style="font-size: 14px; font-weight: 800; color: var(--text-main); margin-bottom: 24px; text-transform: uppercase;">
+                                    Top 5 Checkers (Issues Found)</div>
+                                <div id="chkChartCheckers"></div>
+                            </div>
+                        </div>
+                    </div>

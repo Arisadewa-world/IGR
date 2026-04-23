@@ -1,0 +1,77 @@
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px;">
+                        <div class="page-header" style="margin-bottom: 0;">
+                            <h1>Territory Heatmap</h1>
+                            <p>Live geographical member distribution and coverage gaps.</p>
+                        </div>
+                        <div style="display: flex; gap: 12px; align-items: center;">
+                            <select id="mapLevelFilter" class="flat-input"
+                                style="background: var(--card-bg); border: 1px solid var(--separator); color: var(--text-main); font-weight: 700; padding: 10px 16px; border-radius: 8px; outline: none; appearance: auto;"
+                                onchange="renderMapLayer()">
+                                <option value="regency">Regency (Kabupaten)</option>
+                                <option value="district">District (Kecamatan)</option>
+                                <option value="village">Village (Kelurahan)</option>
+                            </select>
+                            <button class="btn btn-gray" onclick="openApp('memberRegView')">Back to List</button>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel"
+                        style="flex: 1; padding: 0; position: relative; overflow: hidden; border-radius: 16px;">
+                        <div id="baliMap" style="width: 100%; height: 100%; background: transparent; z-index: 1;"></div>
+                        
+                        <div id="mapLoaderOverlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: var(--card-bg); z-index: 500; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.5s ease;">
+                            <div style="font-size: 16px; font-weight: 700; color: var(--text-main); margin-bottom: 16px;">Loading Map Database...</div>
+                            <div style="width: 200px; height: 6px; background: var(--separator); border-radius: 4px; overflow: hidden; position: relative;">
+                                <div id="mapLoaderBar" style="width: 0%; height: 100%; background: var(--accent-blue); border-radius: 4px; transition: width 0.3s ease;"></div>
+                            </div>
+                            <div id="mapLoaderText" style="font-size: 12px; color: var(--text-muted); margin-top: 8px; font-weight: 600;">Connecting...</div>
+                        </div>
+
+                        <div id="mapInfoPanel" class="glass-panel"
+                            style="position: absolute; top: 20px; right: 20px; z-index: 400; width: 280px; padding: 20px; display: none; flex-direction: column; gap: 12px; pointer-events: none; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                            <div style="font-size: 11px; font-weight: 800; color: var(--text-muted); text-transform: uppercase;"
+                                id="mapHoverLevel">Hover over an area</div>
+                            <div style="font-size: 20px; font-weight: 800; color: var(--text-main); line-height: 1.1;"
+                                id="mapHoverName">--</div>
+                            <div style="height: 1px; background: var(--separator); margin: 4px 0;"></div>
+
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="font-size: 12px; font-weight: 700; color: var(--text-muted);">Total
+                                    Members:</span>
+                                <span style="font-size: 16px; font-weight: 800; color: var(--text-main);"
+                                    id="mapHoverTotal">0</span>
+                            </div>
+
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px;">
+                                <div
+                                    style="background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.2); padding: 8px; border-radius: 8px; text-align: center;">
+                                    <div style="font-size: 10px; font-weight: 800; color: var(--accent-green);">APPROVED
+                                    </div>
+                                    <div style="font-size: 14px; font-weight: 800; color: var(--text-main);"
+                                        id="mapHoverApp">0</div>
+                                </div>
+                                <div
+                                    style="background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.2); padding: 8px; border-radius: 8px; text-align: center;">
+                                    <div style="font-size: 10px; font-weight: 800; color: var(--accent-red);">REJECTED
+                                    </div>
+                                    <div style="font-size: 14px; font-weight: 800; color: var(--text-main);"
+                                        id="mapHoverRej">0</div>
+                                </div>
+                                <div
+                                    style="background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.2); padding: 8px; border-radius: 8px; text-align: center;">
+                                    <div style="font-size: 10px; font-weight: 800; color: var(--accent-orange);">NO RESP
+                                    </div>
+                                    <div style="font-size: 14px; font-weight: 800; color: var(--text-main);"
+                                        id="mapHoverNoResp">0</div>
+                                </div>
+                                <div
+                                    style="background: var(--separator); border: 1px solid var(--card-border); padding: 8px; border-radius: 8px; text-align: center;">
+                                    <div style="font-size: 10px; font-weight: 800; color: var(--text-muted);">PENDING
+                                    </div>
+                                    <div style="font-size: 14px; font-weight: 800; color: var(--text-main);"
+                                        id="mapHoverPend">0</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>

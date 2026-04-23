@@ -1,0 +1,59 @@
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px;">
+                        <div class="page-header" style="margin-bottom: 0;">
+                            <h1>Schedule & Roster</h1>
+                            <p>Shift tracking, national holidays, and personal notes.</p>
+                        </div>
+                        <div class="schedule-toggle glass-panel"
+                            style="display: flex; padding: 4px; gap: 4px; border-radius: 12px; border: 1px solid var(--separator);">
+                            <button id="btnViewMonth" class="sch-toggle-btn active"
+                                onclick="switchScheduleView('month')">Month</button>
+                            <button id="btnViewYear" class="sch-toggle-btn"
+                                onclick="switchScheduleView('year')">Year</button>
+                            <button id="btnViewRoster" class="sch-toggle-btn"
+                                onclick="switchScheduleView('roster')">Full Roster</button>
+                        </div>
+                    </div>
+                    <div id="schMonthLayout" style="display: flex; flex-direction: column; gap: 24px;">
+                        <div class="glass-panel" style="width: 100%; padding: 32px;">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;">
+                                <h2 style="font-size: 22px; font-weight: 700; letter-spacing: -0.5px;"
+                                    id="calMonthYearDisplay">Loading...</h2>
+                            </div>
+                            <div class="calendar-grid" id="scheduleCalGrid"></div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%;">
+                            <div class="glass-panel"
+                                style="padding: 32px; background: var(--card-bg); transition: background 0.3s, border 0.3s;">
+                                <div
+                                    style="font-size: 13px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 24px; letter-spacing: 0.5px;">
+                                    Shift Roster</div>
+                                <div id="scheduleDayDetails" style="display: flex; flex-direction: column; gap: 12px;">
+                                </div>
+                            </div>
+                            <div class="glass-panel"
+                                style="padding: 32px; background: var(--card-bg); transition: background 0.3s, border 0.3s;">
+                                <div
+                                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                                    <div
+                                        style="font-size: 13px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">
+                                        Holidays & Notes</div>
+                                    <button onclick="addPersonalNote()"
+                                        style="background: rgba(37, 99, 235, 0.1); border-radius: 8px; padding: 6px 12px; border: none; color: var(--accent-blue); font-weight: 700; font-size: 12px; cursor: pointer; transition: 0.2s;">+
+                                        Add Note</button>
+                                </div>
+                                <div id="personalNotesArea"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="schYearLayout" class="glass-panel" style="display: none; padding: 32px;">
+                        <h2 style="font-size: 20px; font-weight: 700; margin-bottom: 24px; letter-spacing: -0.5px;"
+                            id="yearViewTitle">2026 Overview</h2>
+                        <div id="yearGrid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px;">
+                        </div>
+                    </div>
+                    <div id="schRosterLayout" class="glass-panel" style="display: none; padding: 0;">
+                        <div class="full-sch-container" id="fullSchContainer"
+                            style="height: calc(100vh - 200px); border-radius: 16px;"></div>
+                    </div>
